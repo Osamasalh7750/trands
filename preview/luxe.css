@@ -267,7 +267,8 @@ h1, h2, h3 { font-family: var(--font-display); }
 
 /* ---------- Misc ---------- */
 .toast { background: var(--ink); color: var(--amber); border: 0; }
-.skip-link { background: var(--ink); color: var(--amber); }
+.skip-link { position: absolute; top: -80px; right: 12px; z-index: 3000; padding: 8px 16px; border-radius: 8px; font-weight: 700; background: var(--ink); color: var(--amber); transition: top 0.2s; }
+.skip-link:focus { top: 8px; }
 html { scrollbar-color: var(--ink) var(--ivory); }
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: var(--ivory); }
