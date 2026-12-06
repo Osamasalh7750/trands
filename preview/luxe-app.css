@@ -1,0 +1,133 @@
+/* ==========================================================================
+   TRAND PERFUMES - "Gallery" theme for login.html and admin.html
+   Same identity as the storefront: ivory canvas, ink type, amber accent.
+   Loaded AFTER style.css. CSS-only.
+   ========================================================================== */
+
+:root {
+  --ink: #0c0c11;
+  --ink-2: #23232c;
+  --amber: #f5ae5c;
+  --amber-deep: #c9781a;
+  --ivory: #f7f2e9;
+  --line: rgba(12, 12, 17, 0.14);
+  --font-display: 'El Messiri', 'Cairo', serif;
+
+  --bg-primary: var(--ivory);
+  --bg-secondary: #fff;
+  --bg-card: #fff;
+  --bg-input: #fff;
+  --gold-primary: var(--amber-deep);
+  --gold-light: var(--amber);
+  --gold-dark: var(--amber-deep);
+  --gold-gradient: var(--ink);
+  --gold-gradient-hover: var(--ink-2);
+  --gold-border: var(--line);
+  --gold-border-bright: var(--ink);
+  --text-primary: var(--ink);
+  --text-secondary: #3b3a44;
+  --text-muted: #6d6659;
+  --shadow-gold: none;
+}
+
+body { background: var(--ivory); background-image: none; color: var(--ink); }
+::selection { background: var(--ink); color: var(--amber); }
+h1, h2, h3 { font-family: var(--font-display); }
+.gold-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+
+/* ---------- Buttons / inputs ---------- */
+.btn { border-radius: 999px; font-weight: 700; }
+.btn-primary { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); box-shadow: none; }
+.btn-primary:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); box-shadow: none; transform: none; }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.form-control, .input-with-icon input, .form-group input, .form-group select, .form-group textarea {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 14px;
+}
+.form-control:focus, .input-with-icon input:focus, .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px rgba(245, 174, 92, 0.4);
+  background: #fff;
+}
+.input-with-icon i { color: var(--amber-deep); }
+.form-group label { color: var(--ink); font-weight: 700; }
+
+/* ==========================================================================
+   LOGIN
+   ========================================================================== */
+.login-body {
+  background: var(--ink);
+  background-image:
+    radial-gradient(ellipse 60% 50% at 80% 10%, rgba(245, 174, 92, 0.22), transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(245, 174, 92, 0.12), transparent 60%);
+}
+.login-card {
+  background: var(--ivory);
+  border: 0;
+  border-radius: 28px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.55);
+  max-width: 440px;
+  overflow: hidden;
+}
+.login-card::before { background: var(--amber); height: 6px; }
+.login-brand-img { border-radius: 20px; border: 0; box-shadow: 0 14px 34px rgba(12, 12, 17, 0.35); }
+.login-title { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--ink); }
+.login-subtitle { color: var(--text-muted); }
+.login-footer-links a { color: var(--ink); }
+.login-footer-links a:hover { color: var(--amber-deep); }
+
+/* ==========================================================================
+   ADMIN
+   ========================================================================== */
+.admin-navbar { background: var(--ink); border-bottom: 0; box-shadow: none; }
+.admin-navbar .brand-text h1, .admin-navbar h1, .admin-navbar h2 {
+  font-family: var(--font-display);
+  color: var(--amber) !important;
+  -webkit-text-fill-color: var(--amber) !important;
+}
+.admin-navbar .brand-logo-img, .admin-navbar img { border: 0; border-radius: 12px; }
+.admin-navbar span, .admin-navbar .admin-nav-left span { color: #d9d4ca; }
+.admin-badge { background: var(--amber); color: var(--ink); border: 0; font-weight: 800; }
+.admin-navbar .btn, .admin-navbar a.btn { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.4); box-shadow: none; }
+.admin-navbar .btn:hover, .admin-navbar a.btn:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.admin-navbar .btn-danger { background: transparent; color: #ff9b8f; border-color: rgba(255, 155, 143, 0.6); }
+.admin-navbar .btn-danger:hover { background: #c8321f; color: #fff; border-color: #c8321f; }
+
+.stat-card { background: #fff; border: 0; border-radius: 20px; box-shadow: 0 10px 30px rgba(12, 12, 17, 0.08); overflow: hidden; }
+.stat-card::after { background: var(--amber); width: 5px; }
+.stat-icon { background: var(--ink); color: var(--amber); border: 0; border-radius: 14px; }
+.stat-info h3 { font-family: var(--font-display); color: var(--ink); }
+.stat-info p, .stat-info span { color: var(--text-muted); }
+
+.admin-tabs { border-bottom: 1px solid var(--line); gap: 1.5rem; }
+.admin-tab { background: transparent; color: var(--text-muted); border: 0; border-bottom: 3px solid transparent; border-radius: 0; font-weight: 800; font-size: 1.02rem; box-shadow: none; }
+.admin-tab:hover { background: transparent; color: var(--ink); }
+.admin-tab.active { background: transparent; color: var(--ink); border-bottom-color: var(--amber); box-shadow: none; }
+
+.admin-panel-card { background: #fff; border: 0; border-radius: 24px; box-shadow: 0 12px 36px rgba(12, 12, 17, 0.08); }
+.panel-card-header { border-bottom: 1px solid var(--line); }
+.panel-card-header h3 { font-family: var(--font-display); font-size: 1.6rem; color: var(--ink); }
+.panel-card-header p { color: var(--text-muted); }
+
+.image-upload-dropzone { background: var(--ivory); border: 2px dashed var(--ink); border-radius: 18px; color: var(--text-secondary); }
+.image-upload-dropzone:hover, .image-upload-dropzone.drag-over { background: var(--amber); border-color: var(--ink); color: var(--ink); }
+.upload-icon { color: var(--amber-deep); }
+
+.table-responsive { border-radius: 18px; border: 1px solid var(--line); }
+.admin-table th { background: var(--ink); color: var(--amber); font-weight: 800; border: 0; }
+.admin-table td { border-bottom: 1px solid var(--line); color: var(--ink); }
+.admin-table tbody tr:hover { background: rgba(245, 174, 92, 0.12); }
+.table-perfume-thumb { border-radius: 12px; border: 0; }
+.action-edit { background: var(--ink); color: var(--amber); border: 0; }
+.action-edit:hover { background: var(--amber); color: var(--ink); }
+.action-delete { background: transparent; color: #c8321f; border: 1px solid #c8321f; }
+.action-delete:hover { background: #c8321f; color: #fff; }
+
+.toast { background: var(--ink); color: var(--amber); border: 0; }
+html { scrollbar-color: var(--ink) var(--ivory); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 6px; }

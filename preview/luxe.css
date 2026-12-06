@@ -209,27 +209,81 @@ h1, h2, h3 { font-family: var(--font-display); }
 .quick-btn { background: rgba(255, 255, 255, 0.94); color: var(--ink); border: 0; }
 .quick-btn:hover { background: var(--ink); color: var(--amber); }
 
-/* ---------- Modal ---------- */
-.modal-backdrop { background: rgba(12, 12, 17, 0.72); backdrop-filter: blur(5px); }
-.modal-container { background: var(--ivory); border: 0; border-radius: 24px; box-shadow: var(--shadow-lg); }
-.modal-close-btn { background: var(--ink); color: var(--amber); border: 0; }
+/* ---------- Product details modal ---------- */
+.modal-backdrop { background: rgba(12, 12, 17, 0.74); backdrop-filter: blur(6px); }
+.modal-container {
+  background: var(--ivory);
+  border: 0;
+  border-radius: 28px;
+  max-width: 1000px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+  scrollbar-width: thin;
+}
+.modal-close-btn { top: 1rem; left: 1rem; width: 42px; height: 42px; background: rgba(12, 12, 17, 0.88); color: #fff; border: 2px solid rgba(255, 255, 255, 0.85); backdrop-filter: blur(6px); }
 .modal-close-btn:hover { background: var(--amber); color: var(--ink); }
-.modal-image-col { background: transparent; }
-.modal-img-wrap { background: #ece4d4; border: 0; border-radius: 18px; }
-.modal-title { font-family: var(--font-display); color: var(--ink); font-size: 2.2rem; }
-.modal-current-price { color: var(--ink); font-weight: 900; }
-.modal-desc { color: var(--text-secondary); }
-.spec-item, .pyramid-section, .modal-details-col .card-metrics { background: #fff; border: 1px solid var(--line); }
-.spec-title, .pyramid-content { color: var(--text-muted); }
-.spec-value { color: var(--ink); }
-.pyramid-title { color: var(--ink); font-weight: 800; }
-.pyramid-badge { color: var(--amber-deep); }
-.pyramid-layer, .modal-actions-box, .specs-row, .modal-header-info { border-color: var(--line) !important; }
-.metric-fill { background: var(--ink); }
-.quantity-stepper { background: #fff; border: 1px solid var(--line); }
-.stepper-btn { background: transparent; color: var(--ink); }
+.modal-body-grid { grid-template-columns: 1fr 1.15fr; gap: 2.5rem; padding: 1.75rem 2rem 0.5rem; align-items: start; }
+.modal-image-col { gap: 0.9rem; position: sticky; top: 0; }
+.modal-img-wrap { padding-top: 104%; background: #ece4d4; border: 0; border-radius: 22px; box-shadow: 0 18px 44px rgba(12, 12, 17, 0.22); }
+.modal-img-wrap::after { content: ""; position: absolute; inset: 0; border-radius: 22px; box-shadow: inset 0 0 0 1px rgba(12, 12, 17, 0.08); pointer-events: none; }
+.modal-image-col > div:last-child { padding-inline: 0.25rem; }
+.modal-details-col { gap: 1.1rem; padding-top: 0.25rem; }
+.modal-header-info { gap: 0.6rem; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem; }
+.modal-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.2; color: var(--ink); padding-inline-end: 3rem; }
+.modal-price-row { gap: 0.9rem; align-items: baseline; }
+.modal-current-price { font-size: 2.1rem; font-weight: 900; color: var(--ink); }
+.modal-desc { font-size: 1.05rem; line-height: 2; color: var(--text-secondary); }
+
+/* Spec tiles with an amber edge */
+.specs-row { gap: 0.75rem; }
+.spec-item { background: #fff; border: 0; border-top: 3px solid var(--amber); border-radius: 0 0 14px 14px; padding: 0.8rem 0.9rem; box-shadow: 0 6px 18px rgba(12, 12, 17, 0.06); text-align: start; }
+.spec-title { color: var(--text-muted); font-size: 0.78rem; font-weight: 700; }
+.spec-value { color: var(--ink); font-weight: 800; font-size: 1rem; }
+
+/* Olfactory pyramid as a vertical timeline */
+.pyramid-section { background: transparent; border: 0; padding: 0; }
+.pyramid-title { font-family: var(--font-display); font-size: 1.35rem; color: var(--ink); margin-bottom: 0.4rem; }
+.pyramid-title i { color: var(--amber-deep); }
+.pyramid-layer { position: relative; border: 0 !important; padding: 0.7rem 1.6rem 0.7rem 0; gap: 14px; }
+.pyramid-layer::before { content: ""; position: absolute; inset-inline-start: 0; top: 1.15rem; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 3px rgba(245, 174, 92, 0.3); }
+.pyramid-layer::after { content: ""; position: absolute; inset-inline-start: 5px; top: 1.9rem; bottom: -0.5rem; width: 1px; background: var(--line); }
+.pyramid-layer:last-child::after { display: none; }
+.pyramid-layer { padding-inline-start: 1.7rem; padding-inline-end: 0; }
+.pyramid-badge { color: var(--ink); font-weight: 800; font-size: 0.85rem; min-width: 96px; }
+.pyramid-badge i { color: var(--amber-deep); }
+.pyramid-content { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.8; }
+
+/* Longevity / sillage */
+.modal-details-col .card-metrics { display: grid; background: #fff; border: 0; border-radius: 16px; padding: 1rem 1.1rem; gap: 0.9rem; box-shadow: 0 6px 18px rgba(12, 12, 17, 0.06); }
+.metric-label { color: var(--ink); font-weight: 700; }
+.metric-track { background: rgba(12, 12, 17, 0.09); height: 6px; }
+.metric-fill { background: linear-gradient(90deg, var(--amber), var(--amber-deep)); }
+
+/* Actions bar */
+.modal-actions-box { border: 0 !important; position: sticky; bottom: 0; z-index: 5; background: linear-gradient(180deg, rgba(247,242,233,0), var(--ivory) 22%); padding: 1.1rem 0 0.5rem; gap: 0.7rem; align-items: stretch; }
+.quantity-stepper { background: #fff; border: 1px solid var(--line); border-radius: 999px; box-shadow: none; }
+.stepper-btn { background: transparent; color: var(--ink); border-radius: 50%; }
 .stepper-btn:hover { background: var(--ink); color: var(--amber); }
-.stepper-input { background: transparent; color: var(--ink); }
+.stepper-input { background: transparent; color: var(--ink); font-weight: 800; }
+#modalAddToCartBtn { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.95rem 1.4rem; font-size: 1.02rem; }
+#modalAddToCartBtn:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+#modalDirectWABtn { border-radius: 999px; padding: 0.95rem 1.3rem; box-shadow: none; }
+
+@media (max-width: 860px) {
+  .modal-body-grid { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.25rem; }
+  .modal-image-col { position: static; }
+  .modal-img-wrap { padding-top: 90%; }
+  .modal-title { padding-inline-end: 0; }
+}
+/* Bottom sheet on phones */
+@media (max-width: 640px) {
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-container { border-radius: 26px 26px 0 0; max-height: 94vh; transform: translateY(60px); }
+  .modal-backdrop.active .modal-container { transform: translateY(0); }
+  .modal-actions-box { background: var(--ivory); padding: 0.8rem 0 0.4rem; margin-top: 0.25rem; flex-wrap: wrap; }
+  #modalAddToCartBtn { flex: 1 1 100%; order: 3; }
+  .quantity-stepper { order: 1; }
+  #modalDirectWABtn { order: 2; flex: 1; }
+}
 
 /* ---------- Cart drawer ---------- */
 .cart-drawer-overlay { background: rgba(12, 12, 17, 0.6); backdrop-filter: blur(4px); }
