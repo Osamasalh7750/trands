@@ -73,14 +73,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
-    // =========================================================================
-    // 🔐 بيانات دخول مدير النظام (يمكنك تعديل البريد أو كلمة المرور هنا بسهولة)
-    // =========================================================================
-    const ADMIN_CREDENTIALS = {
-      email: "omar@trand.com",
-      password: "trand1234"
-    };
-
     const SUPABASE_URL = "https://iceianuxbnhnpeupbbrz.supabase.co";
     const SUPABASE_KEY = "sb_publishable_syiACLwvd6tIh7moWlWSdA_OXJ5o5KX";
     
@@ -150,12 +142,7 @@
       try {
         let authSuccess = false;
 
-        // 1. التحقق المباشر من بيانات المدير المعتمدة لضمان نجاح العملية 100%
-        if (email.toLowerCase() === ADMIN_CREDENTIALS.email.toLowerCase() && password === ADMIN_CREDENTIALS.password) {
-          authSuccess = true;
-        }
-
-        // 2. التحقق السحابي عبر Supabase Auth (في حال تم استخدامه)
+        // التحقق السحابي عبر Supabase Auth (في حال تم استخدامه)
         if (!authSuccess && supabaseClient) {
           try {
             const { data, error } = await supabaseClient.auth.signInWithPassword({
@@ -185,18 +172,9 @@
         }
       } catch (err) {
         console.error("Login exception:", err);
-        if (email.toLowerCase() === ADMIN_CREDENTIALS.email.toLowerCase() && password === ADMIN_CREDENTIALS.password) {
-          localStorage.setItem("trand_admin_authenticated", "true");
-          localStorage.setItem("trand_admin_email", email);
-          showAlert("تم تسجيل الدخول بنجاح! جاري الدخول للوحة الإدارة...", "success");
-          setTimeout(() => {
-            window.location.href = "admin.html";
-          }, 500);
-        } else {
-          showAlert(err.message || "حدث خطأ أثناء الاتصال بقاعدة البيانات.");
-          btn.disabled = false;
-          btnText.innerText = "تسجيل الدخول";
-        }
+        showAlert(err.message || "حدث خطأ أثناء الاتصال بقاعدة البيانات.");
+        btn.disabled = false;
+        btnText.innerText = "تسجيل الدخول";
       }
     });
   </script>
