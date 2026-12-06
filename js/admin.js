@@ -3,6 +3,8 @@
  * ✨ متجر عطورات ترند (TRAND PERFUMES) - Admin Dashboard Core (js/admin.js)
  * ==========================================================================
  * 🔐 ملاحظة: يتم التحقق من بيانات الدخول وتغييرها في صفحة (login.html)
+ * البريد الإلكتروني للمدير: omar@trand.com
+ * كلمة المرور: trand1234
  * ==========================================================================
  */
 
@@ -34,7 +36,7 @@ function checkAuth() {
     window.location.href = "login.html";
     return false;
   }
-  const email = localStorage.getItem("trand_admin_email") || "المدير";
+  const email = localStorage.getItem("trand_admin_email") || "omar@trand.com";
   const userEl = document.getElementById("adminUserEmail");
   if (userEl) userEl.innerText = email;
   return true;
