@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /login.html
+Disallow: /preview/
 Disallow: /database.sql
 
 Sitemap: https://trand-parfum.com/sitemap.xml

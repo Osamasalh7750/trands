@@ -1,0 +1,276 @@
+/* ==========================================================================
+   TRAND PERFUMES - "Gallery" theme
+   The bottles and posters are the hero. Quiet ivory canvas, ink type,
+   one amber accent taken from the logo. Loaded AFTER style.css on index.html.
+   CSS-only: no JS / data changes.
+   ========================================================================== */
+
+:root {
+  --ink: #0c0c11;
+  --ink-2: #23232c;
+  --amber: #f5ae5c;
+  --amber-deep: #c9781a;
+  --ivory: #f7f2e9;
+  --paper: #ffffff;
+  --line: rgba(12, 12, 17, 0.14);
+  --font-display: 'El Messiri', 'Cairo', serif;
+
+  --bg-darkest: var(--ivory);
+  --bg-primary: var(--ivory);
+  --bg-secondary: var(--paper);
+  --bg-card: transparent;
+  --bg-card-hover: transparent;
+  --bg-input: #fff;
+  --bg-glass: rgba(247, 242, 233, 0.92);
+
+  --gold-primary: var(--amber-deep);
+  --gold-light: var(--amber);
+  --gold-dark: var(--amber-deep);
+  --gold-gradient: var(--ink);
+  --gold-gradient-hover: var(--ink-2);
+  --gold-border: var(--line);
+  --gold-border-bright: var(--ink);
+  --text-primary: var(--ink);
+  --text-secondary: #3b3a44;
+  --text-muted: #6d6659;
+  --text-gold: var(--amber-deep);
+
+  --shadow-sm: none;
+  --shadow-md: 0 14px 40px rgba(12, 12, 17, 0.10);
+  --shadow-lg: 0 24px 60px rgba(12, 12, 17, 0.22);
+  --shadow-gold: none;
+}
+
+body { background: var(--ivory); background-image: none; color: var(--ink); }
+::selection { background: var(--ink); color: var(--amber); }
+.gold-text { background: none; -webkit-text-fill-color: currentColor; color: var(--ink); }
+h1, h2, h3 { font-family: var(--font-display); }
+
+/* ---------- Announcement bar ---------- */
+.announce-bar {
+  background: var(--ink);
+  color: #f3e9d6;
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.announce-bar i { color: var(--amber); margin-inline-end: 0.4rem; }
+@media (max-width: 640px) { .announce-bar { gap: 1.25rem; font-size: 0.75rem; } .announce-bar span:nth-child(3) { display: none; } }
+
+/* ---------- Header ---------- */
+.main-header { background: var(--bg-glass); border-bottom: 1px solid var(--line); box-shadow: none; }
+.brand-text h1, .brand-text h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.65rem;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+.brand-text span { color: var(--text-muted); letter-spacing: 0.3em; font-weight: 600; }
+.brand-logo-img { border: 0; border-radius: 12px; box-shadow: none; }
+.header-search input { background: #fff; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; }
+.header-search input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(245, 174, 92, 0.4); background: #fff; }
+.header-search i { color: var(--ink); }
+.action-btn, .action-btn.cart-trigger { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.action-btn:hover, .action-btn.cart-trigger:hover { background: var(--ink); color: var(--amber); border-color: var(--ink); }
+.cart-count-badge { background: var(--amber); color: var(--ink); font-weight: 800; border: 0; }
+
+/* ---------- Buttons & badges ---------- */
+.btn { border-radius: 999px; font-weight: 700; }
+.btn-primary { background: var(--ink); color: #fff; border: 1.5px solid var(--ink); box-shadow: none; }
+.btn-primary:hover { background: var(--amber); color: var(--ink); border-color: var(--amber); box-shadow: none; transform: none; }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn-outline:hover { background: var(--ink); color: #fff; }
+.btn-whatsapp { box-shadow: none; }
+.badge-gold { background: var(--amber); color: var(--ink); }
+.badge-discount { background: #c8321f; color: #fff; }
+.badge-category { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+/* ==========================================================================
+   HERO = the banners, edge to edge
+   ========================================================================== */
+.banners-section {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  padding: 0;
+}
+.banner-slider-wrapper {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  background: var(--ink);
+  min-height: clamp(380px, 68vh, 640px);
+}
+.banner-slide { min-height: clamp(380px, 68vh, 640px); padding: 3rem clamp(1.25rem, 7vw, 6rem); }
+.banner-slide-overlay { background: linear-gradient(90deg, rgba(12, 12, 17, 0.72) 0%, rgba(12, 12, 17, 0.25) 50%, transparent 85%); }
+.banner-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 1.15; }
+.banner-subtitle { font-size: clamp(1rem, 1.8vw, 1.3rem); }
+.banner-tag { background: var(--amber); color: var(--ink); box-shadow: none; }
+.banner-actions .btn-primary { background: var(--amber); color: var(--ink); border-color: var(--amber); }
+.banner-actions .btn-primary:hover { background: #fff; border-color: #fff; }
+.banner-actions .btn-outline { color: #fff; border-color: #fff; }
+.banner-actions .btn-outline:hover { background: #fff; color: var(--ink); }
+.slider-controls { left: clamp(1.25rem, 7vw, 6rem); bottom: 1.75rem; }
+.slider-arrow { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.6); backdrop-filter: blur(6px); }
+.slider-arrow:hover { background: #fff; color: var(--ink); }
+.slider-dot { background: rgba(255, 255, 255, 0.45); }
+.slider-dot.active { background: var(--amber); width: 26px; }
+
+/* ---------- Intro statement ---------- */
+.luxe-intro {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  padding: clamp(3rem, 7vw, 6rem) 0 clamp(2rem, 4vw, 3rem);
+}
+.intro-title {
+  font-weight: 700;
+  font-size: clamp(3rem, 8.5vw, 7rem);
+  line-height: 1.08;
+  color: var(--ink);
+}
+.intro-side p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 2; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 30rem; }
+.intro-cta { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+.intro-cta .btn { padding: 0.9rem 1.8rem; }
+@media (max-width: 860px) {
+  .luxe-intro { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2.5rem; }
+}
+
+/* ---------- Scent-notes marquee: oversize outlined type ---------- */
+.notes-marquee {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  border-block: 1px solid var(--ink);
+  background: var(--amber);
+  padding: 0.6rem 0;
+  direction: ltr;
+}
+.notes-track { display: flex; width: max-content; animation: notes 38s linear infinite; }
+.notes-track span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.3;
+  padding-inline: 1.6rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.notes-track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+@keyframes notes { to { transform: translateX(-50%); } }
+
+/* ---------- Features: a calm single row ---------- */
+.features-bar { padding: 2.5rem 0 1rem; }
+.feature-item { background: transparent; border: 0; border-inline-start: 2px solid var(--ink); border-radius: 0; box-shadow: none; padding: 0.4rem 1rem; }
+.feature-item:hover { transform: none; box-shadow: none; border-inline-start-color: var(--amber-deep); }
+.feature-icon { background: transparent; border: 1.5px solid var(--ink); color: var(--ink); }
+.feature-text h4 { color: var(--ink); font-weight: 800; }
+.feature-text p { color: var(--text-muted); }
+
+/* ---------- Catalog ---------- */
+.catalog-section { padding-top: 3rem; }
+.section-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.6rem); color: var(--ink); line-height: 1.25; }
+.section-subtitle { color: var(--text-muted); font-size: 1.05rem; }
+.title-ornament span { background: var(--ink); height: 1px; }
+.title-ornament i { color: var(--amber-deep); }
+
+/* Categories as underlined tabs */
+.category-pills { gap: 0.4rem 1.6rem; }
+.category-pill { background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; color: var(--text-muted); padding: 0.5rem 0.1rem; font-weight: 700; font-size: 1.02rem; box-shadow: none; }
+.category-pill:hover { background: transparent; color: var(--ink); }
+.category-pill.active { background: transparent; color: var(--ink); border-bottom-color: var(--ink); box-shadow: none; }
+.results-count { color: var(--text-muted); }
+.sort-select { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 999px; }
+
+/* ---------- Product cards: editorial, borderless ---------- */
+.perfumes-grid { gap: 2.5rem 1.5rem; }
+.perfume-card { background: transparent; border: 0; border-radius: 0; box-shadow: none; transform: none; overflow: visible; }
+.perfume-card:hover { transform: none; box-shadow: none; }
+.card-image-wrap { border-radius: 20px; border: 0; background: #ece4d4; overflow: hidden; box-shadow: 0 10px 30px rgba(12, 12, 17, 0.10); }
+.card-img { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.perfume-card:hover .card-img { transform: scale(1.07); }
+.card-info { padding: 1rem 0.15rem 0; }
+.card-category { color: var(--amber-deep); font-weight: 800; }
+.card-size { color: var(--text-muted); }
+.card-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--ink); line-height: 1.35; }
+.card-title:hover { color: var(--amber-deep); }
+.card-offer { background: transparent; color: var(--amber-deep); border: 0; padding: 0; font-weight: 700; }
+.perfume-card .card-metrics { display: none; }
+.card-footer { border-top: 0; padding-top: 0.6rem; }
+.card-old-price { color: var(--text-muted); }
+.card-current-price { color: var(--ink); font-weight: 900; font-size: 1.35rem; }
+.card-add-btn { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); padding: 0.55rem 1.1rem; }
+.card-add-btn:hover { background: var(--ink); color: var(--amber); border-color: var(--ink); }
+.quick-btn { background: rgba(255, 255, 255, 0.94); color: var(--ink); border: 0; }
+.quick-btn:hover { background: var(--ink); color: var(--amber); }
+
+/* ---------- Modal ---------- */
+.modal-backdrop { background: rgba(12, 12, 17, 0.72); backdrop-filter: blur(5px); }
+.modal-container { background: var(--ivory); border: 0; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.modal-close-btn { background: var(--ink); color: var(--amber); border: 0; }
+.modal-close-btn:hover { background: var(--amber); color: var(--ink); }
+.modal-image-col { background: transparent; }
+.modal-img-wrap { background: #ece4d4; border: 0; border-radius: 18px; }
+.modal-title { font-family: var(--font-display); color: var(--ink); font-size: 2.2rem; }
+.modal-current-price { color: var(--ink); font-weight: 900; }
+.modal-desc { color: var(--text-secondary); }
+.spec-item, .pyramid-section, .modal-details-col .card-metrics { background: #fff; border: 1px solid var(--line); }
+.spec-title, .pyramid-content { color: var(--text-muted); }
+.spec-value { color: var(--ink); }
+.pyramid-title { color: var(--ink); font-weight: 800; }
+.pyramid-badge { color: var(--amber-deep); }
+.pyramid-layer, .modal-actions-box, .specs-row, .modal-header-info { border-color: var(--line) !important; }
+.metric-fill { background: var(--ink); }
+.quantity-stepper { background: #fff; border: 1px solid var(--line); }
+.stepper-btn { background: transparent; color: var(--ink); }
+.stepper-btn:hover { background: var(--ink); color: var(--amber); }
+.stepper-input { background: transparent; color: var(--ink); }
+
+/* ---------- Cart drawer ---------- */
+.cart-drawer-overlay { background: rgba(12, 12, 17, 0.6); backdrop-filter: blur(4px); }
+.cart-drawer { background: var(--ivory); border-inline-end: 0; box-shadow: var(--shadow-lg); }
+.cart-header { background: var(--ink); border-bottom: 0; }
+.cart-header i, .cart-title-wrap h3, .cart-title-wrap span { color: var(--amber) !important; }
+.cart-header .action-btn { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
+.cart-title-wrap h3 { font-family: var(--font-display); font-size: 1.5rem; }
+.cart-footer { background: #fff; border-top: 1px solid var(--line); }
+.cart-item { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.cart-item-title { color: var(--ink); }
+.cart-item-price, .cart-total-price { color: var(--ink); font-weight: 900; }
+.cart-notes-wrap textarea { background: var(--ivory); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; }
+
+/* ---------- SEO block ---------- */
+.seo-content { background: #fff; border: 1px solid var(--line); box-shadow: none; border-radius: 24px; }
+.seo-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--ink); }
+.seo-content > p, .seo-faq details p { color: var(--text-secondary); }
+.seo-content strong { color: var(--ink); }
+.seo-faq h3 { color: var(--ink); }
+.seo-faq details { background: var(--ivory); border: 1px solid var(--line); border-radius: 14px; }
+.seo-faq details[open] { border-color: var(--ink); box-shadow: none; }
+.seo-faq summary { color: var(--ink); }
+
+/* ---------- Footer ---------- */
+.main-footer { background: var(--ink); color: #d9d4ca; border-top: 0; }
+.footer-heading { color: var(--amber); font-family: var(--font-display); font-size: 1.4rem; }
+.footer-links a, .footer-links span, .footer-about p { color: #b9b3a8; }
+.footer-links a:hover { color: var(--amber); }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.14); color: #9b958a; }
+.main-footer .brand-text h2 { color: var(--amber) !important; -webkit-text-fill-color: var(--amber) !important; }
+.main-footer .brand-text span { color: #b9b3a8; }
+.main-footer .action-btn { background: transparent; border-color: rgba(245, 174, 92, 0.6); color: var(--amber); }
+.main-footer .action-btn:hover { background: var(--amber); color: var(--ink); }
+
+/* ---------- Misc ---------- */
+.toast { background: var(--ink); color: var(--amber); border: 0; }
+.skip-link { background: var(--ink); color: var(--amber); }
+html { scrollbar-color: var(--ink) var(--ivory); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--ivory); }
+::-webkit-scrollbar-thumb { background: var(--ink); border-radius: 6px; }
+
+@media (prefers-reduced-motion: reduce) { .notes-track { animation: none !important; } }
